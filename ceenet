@@ -3,217 +3,304 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>CEENET Technologies | Laptops & Electronics</title>
+  <title>CHOICES HAVE CONSEQUENCES | Official Book Launch</title>
   <style>
+    :root {
+      --gold: #f6c453;
+      --deep-red: #8d0f0f;
+      --sunset: #d94c1a;
+      --ink: #10131a;
+      --cream: #fff8ed;
+      --muted: #f2ece3;
+    }
+
     * {
+      box-sizing: border-box;
       margin: 0;
       padding: 0;
-      box-sizing: border-box;
-      font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
     }
 
     body {
-      background: #f5f7fa;
-      color: #222;
+      background:
+        radial-gradient(circle at 80% 10%, rgba(246, 196, 83, 0.22), transparent 35%),
+        radial-gradient(circle at 10% 80%, rgba(217, 76, 26, 0.25), transparent 32%),
+        linear-gradient(130deg, #fff 0%, #fff 45%, #fde9d5 100%);
+      color: var(--ink);
+      min-height: 100vh;
+      line-height: 1.55;
+      padding: 1.5rem;
     }
 
-    /* HEADER */
-    header {
-      background: linear-gradient(135deg, #1e3a8a, #2563eb);
-      color: white;
-      padding: 2.5rem 1.5rem;
-      text-align: center;
-    }
-
-    header h1 {
-      font-size: 2.8rem;
-      font-weight: 800;
-    }
-
-    header p {
-      margin-top: 0.8rem;
-      opacity: 0.95;
-      font-size: 1.1rem;
-    }
-
-    /* SECTION */
-    section {
-      max-width: 1300px;
-      margin: 3rem auto;
-      padding: 0 1.5rem;
-    }
-
-    .section-title {
-      font-size: 1.8rem;
-      margin-bottom: 1.5rem;
-      color: #111827;
-      font-weight: 800;
-    }
-
-    /* PRODUCT GRID (JUMIA STYLE) */
-    .products {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
-      gap: 1.5rem;
-    }
-
-    .product-card {
-      background: white;
-      border-radius: 0.8rem;
-      box-shadow: 0 8px 20px rgba(0,0,0,0.08);
+    .launch-page {
+      max-width: 1080px;
+      margin: 0 auto;
+      border-radius: 26px;
       overflow: hidden;
-      transition: transform 0.25s ease, box-shadow 0.25s ease;
-      display: flex;
-      flex-direction: column;
+      background: rgba(255, 255, 255, 0.86);
+      border: 1px solid rgba(141, 15, 15, 0.1);
+      box-shadow: 0 16px 42px rgba(16, 19, 26, 0.15);
     }
 
-    .product-card:hover {
-      transform: translateY(-6px);
-      box-shadow: 0 15px 30px rgba(0,0,0,0.12);
+    .hero {
+      position: relative;
+      padding: 3rem 2rem 2rem;
+      background:
+        linear-gradient(120deg, rgba(141, 15, 15, 0.95), rgba(217, 76, 26, 0.94)),
+        linear-gradient(160deg, #ad2b12, #8d0f0f);
+      color: #fff;
+      isolation: isolate;
     }
 
-    .product-image {
-      height: 180px;
-      background: #e5e7eb;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 0.9rem;
-      color: #6b7280;
+    .hero::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(circle at 85% 20%, rgba(246, 196, 83, 0.42), transparent 36%),
+        radial-gradient(circle at 10% 95%, rgba(255, 255, 255, 0.22), transparent 26%);
+      z-index: -1;
     }
 
-    .product-info {
-      padding: 1rem;
-      flex-grow: 1;
+    .hero-topline {
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      font-weight: 700;
+      color: var(--gold);
+      font-size: 0.87rem;
     }
 
-    .product-name {
-      font-size: 1rem;
+    .title {
+      margin-top: 0.5rem;
+      font-size: clamp(1.9rem, 5vw, 3.4rem);
+      line-height: 1.15;
+      text-transform: uppercase;
+      max-width: 16ch;
+    }
+
+    .subtitle {
+      margin-top: 0.95rem;
+      max-width: 52ch;
+      color: #ffeada;
+      font-size: 1.03rem;
+    }
+
+    .tag {
+      display: inline-block;
+      margin-top: 1.2rem;
+      padding: 0.45rem 0.95rem;
+      border: 1px solid rgba(255, 255, 255, 0.58);
+      border-radius: 999px;
       font-weight: 600;
+      font-size: 0.92rem;
+      background: rgba(255, 255, 255, 0.13);
+    }
+
+    .details {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 1rem;
+      padding: 1.8rem 1.2rem 2rem;
+      background: var(--cream);
+      border-top: 5px solid var(--gold);
+    }
+
+    .detail-card {
+      background: #fff;
+      border-radius: 16px;
+      padding: 1rem;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.08);
+      border: 1px solid rgba(16, 19, 26, 0.07);
+    }
+
+    .detail-card h3 {
+      font-size: 0.85rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: #4a5663;
       margin-bottom: 0.4rem;
     }
 
-    .product-price {
-      color: #2563eb;
+    .detail-card p {
+      font-size: 1.05rem;
       font-weight: 700;
-      margin-bottom: 0.8rem;
+      color: #161b22;
     }
 
-    .buy-btn {
-      background: #2563eb;
-      color: white;
-      border: none;
-      padding: 0.6rem;
-      border-radius: 0.4rem;
+    .highlight {
+      color: var(--deep-red);
+    }
+
+    .about,
+    .reserve {
+      padding: 1.6rem 1.35rem 2.1rem;
+      background: #fff;
+    }
+
+    .reserve {
+      background: #fff8f3;
+      border-top: 1px solid rgba(16, 19, 26, 0.08);
+    }
+
+    h2 {
+      font-size: 1.45rem;
+      margin-bottom: 0.55rem;
+      color: var(--deep-red);
+    }
+
+    p {
+      max-width: 75ch;
+      color: #2f3741;
+    }
+
+    .contact-line {
+      margin-top: 0.75rem;
+      font-weight: 700;
+      color: #161b22;
+    }
+
+    .cta {
+      margin-top: 1rem;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+    }
+
+    .cta a,
+    .reserve button {
+      text-decoration: none;
+      font-weight: 700;
+      border-radius: 10px;
+      padding: 0.75rem 1.15rem;
+      border: 0;
       cursor: pointer;
-      font-weight: 600;
-      transition: background 0.2s ease;
+      display: inline-block;
     }
 
-    .buy-btn:hover {
-      background: #1e40af;
+    .cta .primary,
+    .reserve button {
+      background: var(--deep-red);
+      color: white;
     }
 
-    /* FOOTER */
+    .cta .secondary {
+      border: 2px solid var(--deep-red);
+      color: var(--deep-red);
+      background: #fff;
+    }
+
+    .cta .whatsapp {
+      background: #1fae54;
+      color: #fff;
+    }
+
+    .reserve-form-embed {
+      margin-top: 1rem;
+      background: #fff;
+      border-radius: 16px;
+      border: 1px solid rgba(16, 19, 26, 0.1);
+      box-shadow: 0 8px 22px rgba(16, 19, 26, 0.08);
+      overflow: hidden;
+      padding: 0.5rem;
+    }
+
+    .reserve-form-embed iframe {
+      width: 100%;
+      min-height: 900px;
+      border: 0;
+      border-radius: 12px;
+      background: #fff;
+    }
+
+
     footer {
-      background: #111827;
-      color: #d1d5db;
+      padding: 1rem 1.2rem 1.3rem;
+      background: #121721;
+      color: #d6deea;
       text-align: center;
-      padding: 2rem 1rem;
-      margin-top: 4rem;
+      font-size: 0.92rem;
     }
 
-    footer p {
-      font-size: 0.9rem;
+    @media (max-width: 640px) {
+      body {
+        padding: 0.75rem;
+      }
+
+      .hero {
+        padding: 2.1rem 1.1rem 1.55rem;
+      }
+
+      .details,
+      .about,
+      .reserve,
+      footer {
+        padding-left: 1rem;
+        padding-right: 1rem;
+      }
     }
   </style>
 </head>
 <body>
+  <main class="launch-page">
+    <section class="hero" aria-label="Book launch headline">
+      <p class="hero-topline">Official Book Launch Event</p>
+      <h1 class="title">CHOICES HAVE CONSEQUENCES</h1>
+      <p class="subtitle">
+        Join author <strong>Kelly Kipkogei</strong> for a powerful and inspiring launch event centered on intentional living,
+        responsibility, and purpose-driven choices.
+      </p>
+      <p class="tag">Empowering lives through timeless truth.</p>
+    </section>
 
-  <header>
-    <h1>CEENET TECHNOLOGIES</h1>
-    <p>
-      Your One-Stop Shop for Laptops, Computers & Electronics<br>
-      <strong>WE DO COUNTRYWIDE DELIVERIES. VISIT OUR OFFICES IN KAKAMEGA AND NAKURU.</strong>
-    </p>
-  </header>
+    <section class="details" aria-label="Event details">
+      <article class="detail-card">
+        <h3>Date</h3>
+        <p>28th March 2026</p>
+      </article>
+      <article class="detail-card">
+        <h3>Venue</h3>
+        <p>KVDA Hall, Eldoret</p>
+      </article>
+      <article class="detail-card">
+        <h3>Keynote Speaker</h3>
+        <p>Rev Maru</p>
+      </article>
+      <article class="detail-card">
+        <h3>Book Price</h3>
+        <p class="highlight">KES 1,000</p>
+      </article>
+    </section>
 
-  <!-- LAPTOPS SECTION -->
-  <section>
-    <h2 class="section-title">BACK TO SCHOOL OFFERS</h2>
-    <h2 class="section-title">Laptops & Computers</h2>
-
-    <div class="products">
-
-      <div class="product-card">
-        <div class="product-image">Laptop Image</div>
-        <div class="product-info">
-          <div class="product-name">HP ProBook 450 G8</div>
-          <div class="product-price">KSh 85,000</div>
-          <button class="buy-btn">Add to Cart</button>
-        </div>
+    <section class="about" aria-label="About the launch">
+      <h2>Why You Should Attend</h2>
+      <p>
+        This launch is more than a ceremony—it's a call to reflection and transformation. Expect a memorable keynote,
+        meaningful conversations, and a chance to purchase <em>CHOICES HAVE CONSEQUENCES</em> at the official launch price.
+        Invite your friends, family, and community to be part of this special moment.
+      </p>
+      <p class="contact-line">Contact Organizer: 0769363509</p>
+      <div class="cta">
+        <a class="primary" href="#reserve" aria-label="Reserve your seat">Reserve Your Seat</a>
+        <a class="secondary" href="tel:+254769363509" aria-label="Contact organizer by phone">Call Organizer</a>
+        <a class="whatsapp" href="https://wa.me/254745034963" target="_blank" rel="noopener" aria-label="Contact organizer on WhatsApp">WhatsApp Organizer</a>
+        <a class="secondary" href="sponsor.html" aria-label="Sponsor or support event">Sponsor / Support Event</a>
+        <a class="secondary" href="gift.html" aria-label="Gift a signed copy">Gift a Signed Copy</a>
       </div>
+    </section>
 
-      <div class="product-card">
-        <div class="product-image">Laptop Image</div>
-        <div class="product-info">
-          <div class="product-name">Dell Latitude 5420</div>
-          <div class="product-price">KSh 92,000</div>
-          <button class="buy-btn">Add to Cart</button>
-        </div>
+    <section class="reserve" id="reserve" aria-label="Reserve seats section">
+      <h2>Reserve Seat</h2>
+      <p>
+        Click the reserve option to fill in your details using the official reservation form below.
+      </p>
+      <div class="reserve-form-embed">
+        <iframe src="https://docs.google.com/forms/d/e/1FAIpQLSey2GPi2-_y2Et75xVNWzeoK4z8stJfztnx7hnN5k417CQmRA/viewform?embedded=true" width="640" height="754" frameborder="0" marginheight="0" marginwidth="0">Loading…</iframe>
       </div>
+    </section>
 
-      <div class="product-card">
-        <div class="product-image">Laptop Image</div>
-        <div class="product-info">
-          <div class="product-name">Lenovo ThinkPad X1</div>
-          <div class="product-price">KSh 110,000</div>
-          <button class="buy-btn">Add to Cart</button>
-        </div>
-      </div>
-
-    </div>
-  </section>
-
-  <!-- ELECTRONICS SECTION -->
-  <section>
-    <h2 class="section-title">Electronic Appliances</h2>
-
-    <div class="products">
-
-      <div class="product-card">
-        <div class="product-image">TV Image</div>
-        <div class="product-info">
-          <div class="product-name">Samsung 43&quot; Smart TV</div>
-          <div class="product-price">KSh 48,000</div>
-          <button class="buy-btn">Add to Cart</button>
-        </div>
-      </div>
-
-      <div class="product-card">
-        <div class="product-image">Fridge Image</div>
-        <div class="product-info">
-          <div class="product-name">LG Double Door Fridge</div>
-          <div class="product-price">KSh 65,000</div>
-          <button class="buy-btn">Add to Cart</button>
-        </div>
-      </div>
-
-      <div class="product-card">
-        <div class="product-image">Microwave Image</div>
-        <div class="product-info">
-          <div class="product-name">Ramtons Microwave Oven</div>
-          <div class="product-price">KSh 12,500</div>
-          <button class="buy-btn">Add to Cart</button>
-        </div>
-      </div>
-
-    </div>
-  </section>
-
-  <footer>
-    <p>© 2026 0726349359 CEENET Technologies · Laptops · Computers · Electronics</p>
-  </footer>
-
+    <footer>
+      © 2026 Book Launch · <strong>CHOICES HAVE CONSEQUENCES</strong> · Author: Kelly Kipkogei · Eldoret, Kenya
+    </footer>
+  </main>
 </body>
 </html>
